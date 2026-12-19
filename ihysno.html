@@ -210,8 +210,8 @@ textarea.t{min-height:84px;resize:vertical}
 <div class="ov" data-a="close"></div><aside class="dr" id="dr" aria-label="Menu"></aside><div class="sh" id="sh" role="dialog" aria-modal="true"></div><div id="toast" role="status"></div>
 <script type="module">
 /* ================= 1. YOUR FIREBASE SETTINGS (paste yours here) ================= */
-const FB={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT_ID.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT_ID.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
-const ADMIN_EMAIL="admin@example.com"; /* the email you create in Firebase Authentication */
+const FB={apiKey:"AIzaSyA167ZeqOpMmG3IPpSFJ0kW46TEGmp4JI4",authDomain:"ihysno-store.firebaseapp.com",projectId:"ihysno-store",storageBucket:"ihysno-store.firebasestorage.app",messagingSenderId:"141355058203",appId:"1:141355058203:web:56a1c489354253fc4e64be"};
+const ADMIN_EMAIL="nafisoptnal@gmail.com"; /* the email you create in Firebase Authentication */
 
 /* ================= 2. STARTER CONTENT (shown until you save your own in the admin panel) ================= */
 const CH="Size,Length (in),Bust (in)\nS,52,38\nM,54,40\nL,56,42\nXL,58,44";
@@ -436,7 +436,7 @@ document.addEventListener("click",async e=>{
     case"logout":try{await A.signOut(au)}catch(x){}location.hash="home";break;
     case"reset":try{await A.sendPasswordResetEmail(au,ADMIN_EMAIL);toast("Password reset email sent to "+ADMIN_EMAIL)}catch(x){toast("Could not send the email.")}break;
     case"addp":{const id="p"+Date.now();put("products",id,{name:"New product",cat:cats()[0]||"Abaya",price:0,old:0,best:false,stock:true,sizes:"S,M,L,XL",chart:"",img:"",desc:"",ts:Date.now()});break}
-    case"seed":await Promise.all(DEF.products.map(p=>put("products","p"+p.id,{...p,id:undefined})));break;
+    case"seed":await Promise.all(DEF.products.map(({id,...r})=>put("products","p"+id,r)));break;
     case"noHero":put("settings","site",{heroImg:""});break;
   }
 });
